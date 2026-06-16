@@ -2,12 +2,12 @@
 
 ## Included
 
-- `bpcf_ground_truth/` — the 55 PMo process models re-encoded in BPCF (our
+- `bpcf_ground_truth/`:  the 55 PMo process models re-encoded in BPCF (our
   output, verified by round-trip). `basic/` is the 45-model basic subset (tasks,
   XOR/AND gateways, start/end events); `full/` is all 55, including pools, lanes,
   message flows, and typed tasks. The process content is derived from the PMo
   dataset (attribution below).
-- `heldout_pet/manifest.json` — the held-out split: 20 PET documents (by PET id,
+- `heldout_pet/manifest.json`: the held-out split: 20 PET documents (by PET id,
   with activity counts) used in the held-out evaluation. The document texts
   themselves are not redistributed; see below.
 
@@ -30,13 +30,9 @@ repository root, or fetch them manually:
 
 ## Attribution
 
-- **PMo dataset and converters**: A. Brissard, F. Cuppens, A. Zouaq. *What is
-  the Best Process Model Representation? A Comparative Analysis for Process
-  Modeling with Large Language Models.* AI4BPM Workshop at BPM 2025.
-- **PET dataset**: P. Bellan et al. *PET: A New Dataset for Process Extraction
-  from Natural Language Text.* 2022.
-- **PME similarity metric**: Voelter et al., 2024 — reimplemented from the
-  published definition in `src/bpcf/pme_similarity.py`.
+- **PMo dataset and converters**: Brissard, A., Cuppens, F., & Zouaq, A. (2025). What is the Best Process Model Representation? A Comparative Analysis for Process Modeling with Large Language Models. ArXiv. https://arxiv.org/abs/2507.11356
+- **PET dataset**: Bellan, P., Dragoni, M., Ghidini, C., & Ponzetto, S. P. (2022). PET: An Annotated Dataset for Process Extraction from Natural Language Text. ArXiv. https://doi.org/10.1007/978-3-031-25383-6_23
+- **PME similarity metric**: Voelter, M., Hadian, R., Kampik, T., Breitmayer, M., & Reichert, M. (2024). Leveraging Generative AI for Extracting Process Models from Multimodal Documents. ArXiv. https://arxiv.org/abs/2406.04959
 
 Each resource is governed by its own license and terms; consult the source
 before redistributing.
