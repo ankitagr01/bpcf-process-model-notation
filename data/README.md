@@ -16,14 +16,14 @@
 These are not redistributed here. Run `python data/fetch_data.py` from the
 repository root, or fetch them manually:
 
-- **PMo benchmark** (Brissard et al., 2025) — the process descriptions and
+- **PMo benchmark** (Brissard et al., 2025): the process descriptions and
   reference models. Zenodo record `15857589`, extracted to `data/pmo_dataset/`.
-- **Baseline converters** — the output-to-PME conversion code from the PMo
+- **Baseline converters**: the output-to-PME conversion code from the PMo
   authors, `github.com/Lama-West/Process_Model_Representations`, cloned to
   `data/lama_west/`. Used to score the baseline formats exactly as in their
   published evaluation. That repository carries no license, so it is used
   locally only and is never redistributed here.
-- **PET dataset** (Bellan et al., 2022) — for the held-out check only. Obtain
+- **PET dataset** (Bellan et al., 2022): for the held-out check only. Obtain
   PET from its source and place the 20 documents listed in
   `heldout_pet/manifest.json` as `data/heldout_pet/01.txt` ... `20.txt`
   (one description per file, matching the manifest order).

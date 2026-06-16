@@ -17,14 +17,14 @@ statistics, paired significance tests, and the paper's figure.
 
 ## Full re-run (datasets + credentials)
 
-1. `python data/fetch_data.py` — download the PMo dataset and the baseline
+1. `python data/fetch_data.py`: download the PMo dataset and the baseline
    converters (see `../data/README.md`).
 2. `cp experiments/.env.example experiments/.env` and fill in credentials.
-3. `python experiments/run_generation.py --models gpt-4o,gemini-2.5-pro --runs 3`
-   — generate outputs (resumable; existing cells are skipped).
-4. `python experiments/run_evaluation.py --arm basic` — score into
+3. `python experiments/run_generation.py --models gpt-4o,gemini-2.5-pro --runs 3`:
+   generate outputs (resumable; existing cells are skipped).
+4. `python experiments/run_evaluation.py --arm basic`: score into
    `results/scores_basic.csv`.
-5. `python experiments/analyze_results.py --arm basic` — aggregate, test, plot.
+5. `python experiments/analyze_results.py --arm basic`: aggregate, test, plot.
 
 Other entry points: `run_heldout.py` + `run_heldout_accuracy.py` (PET held-out
 replication), `static_token_analysis.py` (static format sizes),
