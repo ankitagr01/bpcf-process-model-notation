@@ -7,8 +7,7 @@ JSON intermediate representations use, while still covering tasks, events,
 gateways, pools, lanes, and message flows.
 
 This repository accompanies the paper *BPCF: A Token-Efficient Process Model Notation for
-LLM-Based BPMN Generation* (under review; author
-details removed for anonymity). It contains the reference parser and serializer,
+LLM-Based BPMN Generation* (under review). It contains the reference parser and serializer,
 the grammar, and the scripts that run the experiments and regenerate the paper's
 figure and tables.
 
@@ -119,7 +118,3 @@ its published definition; no third-party scoring code is reused.
   year      = {2026}
 }
 ```
-
-## License
-
-MIT.
