@@ -1,0 +1,22 @@
+process Process13
+  start start
+  T File complaint
+  T Log complaint
+  T Assign complaint to relevant department
+  T Review complaint details
+  ?
+    "":
+      T Approve and notify customer
+      T Process reimbursement
+      ?#exclusivegateway2
+      T Resolve complaint
+      ?
+        "":
+          T Provide feedback
+          ?#exclusivegateway
+          E end
+        "":
+          -> #exclusivegateway
+    "":
+      T Reject and notify customer
+      -> #exclusivegateway2

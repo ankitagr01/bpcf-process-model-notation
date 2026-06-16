@@ -1,0 +1,41 @@
+process Process45
+  start Open E-Shop Homepage
+  Tm customer logs into E-Shop
+  Ts customer credentials being checked by system
+  ? "succesful login?"
+    "Yes":
+      ?#exclusivegateway3
+      Tm customer selects a product
+      Tm customer adds product to shopping cart
+      Tm customer saves product
+      Tm customer checks if product was already selected
+      ? "has customer selected all desired products?"
+        "Yes":
+          ||
+            -
+              Ts Payment is prepared by system
+              ||#parallelgateway2
+              Tm customer enters payment data
+              ||
+                -
+                  Tm customer enters shipping address
+                  ? "if shipping adress == billing adress?"
+                    "Yes":
+                      ?#exclusivegateway
+                      ||#parallelgateway
+                      Ts order is being finished by system
+                      ?#exclusivegateway2
+                      E Close E-Shop Homepage
+                    "No":
+                      Tm customer enters an independent billing adress
+                      -> #exclusivegateway
+                -
+                  T customer waits until bank confirms payment
+                  -> #parallelgateway
+            -
+              Ts Shipment is prepared by system
+              -> #parallelgateway2
+        "No":
+          -> #exclusivegateway3
+    "No":
+      -> #exclusivegateway2

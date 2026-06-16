@@ -1,0 +1,35 @@
+process Process04
+  start start
+  T Define campaign objectives
+  ||
+    -
+      T Select promotion channels
+      ||#parallelgateway
+      T Launch campaign
+      ||
+        -
+          T Collect leads in CRM system
+          ?
+            "":
+              ?#exclusivegateway
+              ||#parallelgateway3
+              T Campaign period ends
+              ||#parallelgateway2
+              E end
+            "":
+              T Sales teams follows up on leads
+              -> #exclusivegateway
+        -
+          T Track performance in real-time
+          ||
+            -
+              T Analyze performance for future optimization
+              -> #parallelgateway2
+            -
+              -> #parallelgateway3
+    -
+      T Design visuals
+      -> #parallelgateway
+    -
+      T Create content
+      -> #parallelgateway

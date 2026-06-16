@@ -1,0 +1,66 @@
+(* ============================================================
+   BPCF-Core — Business Process Compact Format, Core profile
+   Frozen: 2026-06-11 (v1.0, EMNLP sprint)
+
+   Scope: tasks, XOR/AND gateways, start/end events, sequence
+   flows, arbitrary jumps (loops & non-block merges).
+   Matches the PMo "basic" model scope (45/55 models).
+
+   Hierarchy is expressed by indentation (2 spaces per level).
+   INDENT/DEDENT are produced by the lexer from leading spaces.
+   A label runs to end of line. Branch conditions are quoted;
+   the branch delimiter is the first ":" AFTER the closing quote,
+   so labels and conditions may freely contain ":".
+   ============================================================ *)
+
+process     ::= "process" SP name NL INDENT start seq DEDENT ;
+
+start       ::= "start" (SP label)? NL ;
+
+seq         ::= node+ ;
+node        ::= task | xor | par | jump | end ;
+
+task        ::= "T" anchor? SP label NL ;
+
+xor         ::= "?" anchor? (SP qstring)? NL INDENT branch branch+ DEDENT ;
+branch      ::= qstring ":" (SP inline_node)? NL (INDENT seq DEDENT)? ;
+
+par         ::= "||" anchor? (SP qstring)? NL INDENT pbranch pbranch+ DEDENT ;
+pbranch     ::= "-" ":"? (SP inline_node)? NL (INDENT seq DEDENT)? ;
+
+inline_node ::= task | xor | par | jump | end ;   (* node on the branch line; a gateway opens its block on the following lines *)
+
+jump        ::= "->" SP "#" ident NL ;     (* goto anchor: backward (loop) or
+                                              forward (non-block merge) *)
+
+end         ::= "E" anchor? (SP label)? NL ;
+
+anchor      ::= "#" ident ;                (* written only on jump targets *)
+
+(* --- lexical --- *)
+name        ::= /[A-Za-z][A-Za-z0-9_ -]*/ ;
+ident       ::= /[a-z][a-z0-9_]*/ ;
+label       ::= /[^\n]+/ ;
+qstring     ::= '"' /[^"\n]*/ '"' ;
+SP          ::= " "+ ;
+NL          ::= "\n" ;
+
+(* ------------------------------------------------------------
+   Control-flow semantics (normative):
+
+   1. Consecutive nodes in a seq are connected in order.
+   2. A gateway block opens one branch per "qstring:" / "-" line.
+      The branch body is the inline node and/or the indented seq.
+      An empty branch (no inline node, no indented seq) flows
+      directly to the gateway's continuation.
+   3. IMPLICIT JOIN: after a gateway block, control continues at
+      the next node at the gateway's own indentation level. Every
+      branch that does not terminate (in E or a jump) merges into
+      that continuation. When two or more branches merge, a join
+      gateway of the same type is implied.
+   4. A jump "-> #x" transfers control to the node carrying
+      anchor #x. Backward jumps express loops; forward jumps
+      express non-block-structured merges.
+   5. "E" terminates its branch. A process may have any number
+      of E nodes; "start" appears exactly once.
+   ------------------------------------------------------------ *)

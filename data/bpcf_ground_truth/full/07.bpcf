@@ -1,0 +1,64 @@
+process Process07
+  start start
+  T Customer searches for ticket
+  ||
+    -
+      T Select date and time
+      ||#parallelgateway4
+        -
+          T Provide personal information
+          ||#parallelgateway2
+          T Generate ticket
+          ||
+            -
+              T Update seat inventory
+              ||#parallelgateway
+                -
+                  ?
+                    "":
+                      ?#exclusivegateway4
+                      T Send reminder
+                      ?
+                        "":
+                          ?#exclusivegateway
+                          ||#parallelgateway3
+                          T Customer completes journey
+                          ?
+                            "":
+                              ?#exclusivegateway3
+                              E end
+                            "":
+                              T Post-travel feedback or services
+                              -> #exclusivegateway3
+                        "":
+                          -> #exclusivegateway4
+                    "":
+                      -> #exclusivegateway
+                -
+                  ?
+                    "":
+                      ?#exclusivegateway2
+                      -> #parallelgateway3
+                    "":
+                      ?#exclusivegateway6
+                      T Send instructions
+                      ?
+                        "":
+                          -> #exclusivegateway6
+                        "":
+                          -> #exclusivegateway2
+            -
+              ?
+                "":
+                  T Send ticket via SMS
+                  ?#exclusivegateway5
+                  -> #parallelgateway
+                "":
+                  T Send ticket via email
+                  -> #exclusivegateway5
+        -
+          T Provide payment details
+          -> #parallelgateway2
+    -
+      T Select route
+      -> #parallelgateway4

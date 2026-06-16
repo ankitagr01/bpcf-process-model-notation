@@ -1,0 +1,6 @@
+process Process54
+  start
+  T INQ transmits the transaction data request
+  T IP checks the request of the INQ
+  T IP answers the question of the INQ
+  E

@@ -1,0 +1,26 @@
+pool Dispatch of goods Computer Hardware Shop
+  lanes: Logistics, Secretary, Warehouse
+  start[2] Ship goods
+  ||
+    -
+      T Clarify shipment method
+      ? "Special sandling?"
+        "no":
+          ?*
+            "If insurance necessary":
+              T[1] Insure parcel
+              ?*#inclusivegateway[2]
+              ?#exclusivegateway
+              ?#exclusivegateway2[3]
+              T Prepare for picking up goods
+              E Shipment prepared
+            "always":
+              T Write package label
+              -> #inclusivegateway
+        "yes":
+          T Get 3 offers from logistic companies
+          T Select logistic company and place order
+          -> #exclusivegateway
+    -
+      T[3] Package goods
+      -> #exclusivegateway2

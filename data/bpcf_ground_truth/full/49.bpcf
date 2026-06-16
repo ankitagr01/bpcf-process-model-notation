@@ -1,0 +1,28 @@
+process Process49
+  start
+  T Customer brings a defective computer
+  T CRS checks the defect
+  T CRS hands out a repair cost calculation
+  ?
+    "costs are not acceptable":
+      T Client takes her computer home unrepaired
+      ?#exclusivegateway2
+      E
+    "costs are acceptable":
+      ?#exclusivegateway
+      ||
+        -
+          T Check the hardware
+          T Repair the hardware
+          ||#parallelgateway
+          T Proper system functionality is tested
+          ?
+            "error is detected":
+              -> #exclusivegateway
+            "no error":
+              T Repair is finished
+              -> #exclusivegateway2
+        -
+          T Check the software
+          T Configure the software
+          -> #parallelgateway

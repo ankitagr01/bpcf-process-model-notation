@@ -1,0 +1,84 @@
+process Process18
+  start start
+  T Submit application online
+  T Review application and documents
+  ?
+    "":
+      T Notify applicant of missing documents
+      T Provide missing documents
+      ?#exclusivegateway3
+      ||
+        -
+          T Evaluate application by admissions committee
+          ||#parallelgateway3
+          ?
+            "":
+              T Send rejection letter
+              ?#exclusivegateway7
+              E end
+            "":
+              T Send acceptance letter
+              ?
+                "":
+                  T Cancel application
+                  ?#exclusivegateway5
+                  -> #exclusivegateway7
+                "":
+                  T Confirm enrollment
+                  ||
+                    -
+                      T Send orientation materials
+                      ||#parallelgateway2
+                      ?
+                        "":
+                          T Assist with visa processing
+                          ?#exclusivegateway2
+                          ||
+                            -
+                              T Meet with academic advisor
+                              T Select courses
+                              T Resolve schedule conflicts
+                              ||#parallelgateway
+                              ?#exclusivegateway8
+                              T Begin attending classes
+                              ?
+                                "":
+                                  ?#exclusivegateway4
+                                  T Post grades
+                                  T Review grades online
+                                  ?
+                                    "":
+                                      T Submit appeal form
+                                      T Meet with appeals committee
+                                      T Await decision
+                                      ?#exclusivegateway6
+                                      ?
+                                        "":
+                                          ?
+                                            "":
+                                              T Withdraw
+                                              ?#exclusivegateway
+                                              -> #exclusivegateway5
+                                            "":
+                                              T Graduate
+                                              -> #exclusivegateway
+                                        "":
+                                          -> #exclusivegateway8
+                                    "":
+                                      -> #exclusivegateway6
+                                "":
+                                  T Add/drop courses
+                                  -> #exclusivegateway4
+                            -
+                              T Obtain student ID card
+                              -> #parallelgateway
+                        "":
+                          -> #exclusivegateway2
+                    -
+                      T Set up IT accounts
+                      -> #parallelgateway2
+        -
+          T Process fees or waivers
+          -> #parallelgateway3
+    "":
+      -> #exclusivegateway3

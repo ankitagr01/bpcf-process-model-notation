@@ -1,0 +1,36 @@
+process Process48
+  start
+  T select a starting block
+  ?#exclusivegateway
+  ||
+    -
+      T run for 5km
+      ||#parallelgateway
+      ? "time less than 25 minutes?"
+        "No":
+          T train
+          -> #exclusivegateway
+        "Yes":
+          T get your starting number
+          T calculate time between starting time and the end of workday
+          ? "time more than 1 hour?"
+            "No":
+              ?#exclusivegateway2
+              ||
+                -
+                  T run
+                  ||#parallelgateway2
+                  T receive your final running time
+                  E
+                -
+                  T drink
+                  -> #parallelgateway2
+                -
+                  T measure the time
+                  -> #parallelgateway2
+            "Yes":
+              T go to home
+              -> #exclusivegateway2
+    -
+      T measure the time
+      -> #parallelgateway

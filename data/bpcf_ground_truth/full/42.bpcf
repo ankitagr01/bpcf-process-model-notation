@@ -1,0 +1,26 @@
+process Process42
+  start Fridge makes strange noises
+  ||
+    -
+      Tu Describe the symptoms
+      ||#parallelgateway
+      Tu Send a report to the fridge service center
+      Ts Select local service facility
+      ?#exclusivegateway
+      Ts Schedule an appointment for fridge repair
+      I(timer) Wait until service facility arrives
+      Tm Repair the fridge
+      ? "Additional parts needed?"
+        "No. Fridge is repaired":
+          Tm Confirm that fridge is okay
+          ? "Submit a rating?"
+            "Yes":
+              Tu Rate Service Facility
+              E#repair_process Repair process over
+            "No":
+              -> #repair_process
+        "Yes. Fridge is not repaired":
+          -> #exclusivegateway
+    -
+      Tm Collect fridge type data
+      -> #parallelgateway

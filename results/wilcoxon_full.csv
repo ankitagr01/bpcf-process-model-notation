@@ -1,0 +1,7 @@
+model,ours,baseline,n,mean_diff,p_value,significant_5pct
+gemini-2.5-pro,bpcf_full,mermaid,55,-0.04959,0.00428,True
+gemini-2.5-pro,bpcf_full,pme,55,-0.03938,0.00416,True
+gemini-2.5-pro,bpcf_full,toon_flat,55,-0.01109,0.66915,False
+gpt-4o,bpcf_full,mermaid,55,-0.02032,0.76294,False
+gpt-4o,bpcf_full,pme,55,-0.02180,0.54078,False
+gpt-4o,bpcf_full,toon_flat,55,-0.01514,0.64493,False

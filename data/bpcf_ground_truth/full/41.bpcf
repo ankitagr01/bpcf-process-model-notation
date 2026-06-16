@@ -1,0 +1,37 @@
+process Process41
+  start
+  Tu Turn on bluetooth
+  Tu#run_inspectapp Run 'Inspect-App'
+  Tu Enter type of Machine
+  Tu Enter serial number of machine
+  Ts Connecting to device
+  ? "Connected?"
+    "yes":
+      Tu Check the fill capacity
+      ? "Is the fill level in the bootle ok?"
+        "no":
+          Tu#leave_short Leave short Feedback
+          Tu#press_button Press button 'Abort process'
+          ||
+            -
+              Ts Auto collect values
+              ||#parallelgateway
+              Ts#present_results Present results
+              E
+            -
+              Ts Show data
+              -> #parallelgateway
+        "yes":
+          ? "Is the cap position straight?"
+            "no":
+              -> #leave_short
+            "yes":
+              Ts Save Answers
+              Tu Press 'Produce' button
+              ? "Are the right bottles in the pack?"
+                "no":
+                  -> #press_button
+                "yes":
+                  -> #present_results
+    "no":
+      -> #run_inspectapp

@@ -1,0 +1,43 @@
+process Process34
+  start New order received
+  ?#exclusivegateway3
+  T Develop basic design
+  ? "Brick sets already ordered?"
+    "No":
+      T Order Lego brick sets
+      T Give the lego sets to the children
+      T Sort the parts into containers
+      ?#exclusivegateway4
+      ?#exclusivegateway
+      ? "Container empty?"
+        "Yes":
+          T Reorder parts
+          ?#exclusivegateway2
+          T Build the next subcomponent
+          ? "Parts remained?"
+            "Yes":
+              -> #exclusivegateway
+            "No":
+              ||
+                -
+                  T Test subcomponent 1
+                  ||#parallelgateway
+                  ? "All tests successfull?"
+                    "No":
+                      -> #exclusivegateway3
+                    "Yes":
+                      T Assemble subcomponents
+                      E Machine assembled
+                -
+                  T Test subcomponent 4
+                  -> #parallelgateway
+                -
+                  T Test subcomponent 2
+                  -> #parallelgateway
+                -
+                  T Test subcomponent 3
+                  -> #parallelgateway
+        "No":
+          -> #exclusivegateway2
+    "Yes":
+      -> #exclusivegateway4

@@ -1,0 +1,25 @@
+process Process15
+  start start
+  T Schedule compliance audit
+  ||
+    -
+      T Conduct self-assessment
+      ||#parallelgateway
+      T Conduct external audit
+      T Identify gaps or issues
+      T Make necessary corrections or improvements
+      T Conduct final audit
+      ?
+        "":
+          T Award certification
+          T Issue official documents
+          ?#exclusivegateway
+          E end
+        "":
+          -> #exclusivegateway
+    -
+      T Gather evidence
+      -> #parallelgateway
+    -
+      T Prepare documentation
+      -> #parallelgateway

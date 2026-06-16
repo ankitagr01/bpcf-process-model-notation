@@ -1,0 +1,50 @@
+process Process28
+  start Internship process is started
+  Tu Register for internship
+  ||
+    -
+      Tu Enter topic
+      ||#parallelgateway3
+      Tu Publish your application
+      ?#exclusivegateway
+      Ts Recieve offer
+      ? "Accept offer?"
+        "No":
+          Tu Deny offer
+          -> #exclusivegateway
+        "Yes":
+          ||
+            -
+              Tu Accept offer
+              ||#parallelgateway
+              Tu Begin internship
+              ||
+                -
+                  Tu Write at least 3 status updates every week
+                  ||#parallelgateway2
+                  Tu End internship
+                  ? "Recommend company?"
+                    "Yes":
+                      Ts Recommend company to a list of friends via twitter api
+                      ?#exclusivegateway2
+                      E Internship succesful
+                    "No":
+                      -> #exclusivegateway2
+                -
+                  Ts Recieve 3 status updates from the company
+                  -> #parallelgateway2
+            -
+              Ts Invalidate all other offers
+              -> #parallelgateway
+    -
+      ?*
+        "":
+          Tu Enter hobbies
+          ?*#inclusivegateway
+          -> #parallelgateway3
+        "":
+          Tu Enter experience
+          -> #inclusivegateway
+        "":
+          Tu Enter expected income
+          -> #inclusivegateway

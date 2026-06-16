@@ -1,0 +1,31 @@
+process Process19
+  start start
+  T Login
+  ||
+    -
+      T Select items
+      ||
+        -
+          T Select free reward
+          ||#parallelgateway2
+          ?#exclusivegateway2
+          T Deliver items
+          ?
+            "":
+              T Return items
+              -> #exclusivegateway2
+            "":
+              E end
+        -
+          ||#parallelgateway
+          ?
+            "":
+              T Complete installment agreement
+              ?#exclusivegateway
+              -> #parallelgateway2
+            "":
+              T Pay
+              -> #exclusivegateway
+    -
+      T Set payment method
+      -> #parallelgateway

@@ -1,0 +1,38 @@
+process Process09
+  start start
+  T Identify idea for new product or improvement
+  ||
+    -
+      T Conduct feasibility studies
+      ||#parallelgateway2
+      T Draft design concepts
+      T Select promising design
+      T Build prototype
+      ?#exclusivegateway2
+      ||
+        -
+          T Test functionality
+          ||#parallelgateway
+          T Collect feedback from testing phase
+          ?
+            "":
+              T Refine prototype
+              -> #exclusivegateway2
+            "":
+              ?
+                "":
+                  T Discard prototype
+                  ?#exclusivegateway
+                  E end
+                "":
+                  T Approve prototype for further development
+                  -> #exclusivegateway
+        -
+          T Test safety
+          -> #parallelgateway
+        -
+          T Test market potential
+          -> #parallelgateway
+    -
+      T Conduct initial research
+      -> #parallelgateway2

@@ -1,0 +1,9 @@
+model,format,n,strict_valid,tokens,task_sim,flow_sim
+gemini-2.5-pro,bpcf_core,20,0.9,183.4,0.511,0.305
+gemini-2.5-pro,bpcf_strict,20,0.9,180.8,0.493,0.274
+gemini-2.5-pro,json_branches,20,,556.9,0.561,0.297
+gemini-2.5-pro,pme,20,,1342.0,0.523,0.306
+gpt-4o,bpcf_core,20,0.9,199.2,0.456,0.278
+gpt-4o,bpcf_strict,20,0.95,196.9,0.473,0.304
+gpt-4o,json_branches,20,,550.0,0.447,0.254
+gpt-4o,pme,20,,1323.1,0.575,0.343

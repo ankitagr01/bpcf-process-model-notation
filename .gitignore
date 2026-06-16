@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Environment / secrets
+.env
+*.key
+*_sa.json
+
+# OS / editors
+.DS_Store
+
+# Test / type caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated outputs
+/figures/
+/tables/
+/results/pareto_*.pdf
+
+# Third-party data fetched by data/fetch_data.py (not redistributed)
+/data/pmo_dataset/
+/data/lama_west/
+/data/*.zip
+
+# Raw model outputs (only the summarized CSVs in results/ are tracked)
+/results/generations/
+
+# Fetched PET held-out texts (the manifest is tracked; the texts are not)
+/data/heldout_pet/*.txt

@@ -1,0 +1,68 @@
+process Process27
+  start Issue occurs
+  T Inform employer
+  ? "Type of event?"
+    "Event that almost led to an accident":
+      ? "Death or serious injury?"
+        "No":
+          ?#exclusivegateway7
+          ?#exclusivegateway9
+          E Issue resolved
+        "Yes":
+          T Inform relatives
+          ||
+            -
+              ? "Person insured?"
+                "Yes":
+                  T Notify insurance
+                  ?#exclusivegateway8
+                  ||#parallelgateway
+                  ? "Is the person dead? (Death as a result of an accident)"
+                    "Yes":
+                      ?#exclusivegateway
+                      -> #exclusivegateway7
+                    "No":
+                      T Stay informed about the person's condition
+                      ? "Did the person die and was insured?"
+                        "Yes":
+                          T Notify insurance about the death
+                          ?#exclusivegateway2
+                          -> #exclusivegateway
+                        "No":
+                          -> #exclusivegateway2
+                "No":
+                  -> #exclusivegateway8
+            -
+              ? "Safety authorities informed?"
+                "No":
+                  T Notify labor inspectorate
+                  ?#exclusivegateway6
+                  -> #parallelgateway
+                "Yes":
+                  -> #exclusivegateway6
+    "Defect in protective system":
+      ? "Employee training reqired?"
+        "No":
+          ?#exclusivegateway3
+          -> #exclusivegateway9
+        "Yes":
+          T Schedule safety training
+          -> #exclusivegateway3
+    "Accident at work":
+      T Run diagnostics/find problems
+      ?#exclusivegateway4
+      T Fix the problem
+      ? "More issues?"
+        "No":
+          -> #exclusivegateway9
+        "Yes":
+          -> #exclusivegateway4
+    "Serious/imminent threat to safety":
+      T Identify potential issues
+      ?#exclusivegateway5
+      T Fix the threat
+      ? "More issues?"
+        "Yes":
+          -> #exclusivegateway5
+        "":
+          -> #exclusivegateway9

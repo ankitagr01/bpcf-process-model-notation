@@ -1,0 +1,12 @@
+process Process52
+  start
+  T MPON sents the dismissal to the MPOO
+  T MPOO reviews the dismissal
+  ?
+    "":
+      T MPOO opposes the dismissal
+      ?#exclusivegateway
+      E
+    "":
+      T MPOO confirmes the dismissal
+      -> #exclusivegateway

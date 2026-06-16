@@ -1,0 +1,44 @@
+process Process44
+  start Food order decided
+  Tu Select type of order
+  ? "Menu or just the burger ?"
+    "With menu":
+      Tu Select menu
+      Tu Select type of beverage
+      ||
+        -
+          Ts Prepare beverage
+          ||#parallelgateway
+          ? "Fries or wedges ?"
+            "Potato wedges":
+              Ts Prepare potato wedges
+              ?#exclusivegateway
+              ?#exclusivegateway2
+              Tu Make payment
+              Tu Enter customer's name
+              ||
+                -
+                  ?#exclusivegateway3
+                  Ts Update status
+                  I(timer) 30 seconds
+                  Ts Check status
+                  ? "Is burger ready ?"
+                    "No":
+                      -> #exclusivegateway3
+                    "Yes":
+                      ||#parallelgateway2
+                      Ts Notify customer
+                      Ts Deliver via conveyor belt
+                      E Food delivered
+                -
+                  Ts Prepare burger
+                  -> #parallelgateway2
+            "French fries":
+              Ts Prepare French fries
+              -> #exclusivegateway
+        -
+          Tu Select side
+          -> #parallelgateway
+    "Burger only":
+      Tu Select burger
+      -> #exclusivegateway2

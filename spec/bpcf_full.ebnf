@@ -1,0 +1,78 @@
+(* ============================================================
+   BPCF-Full — Business Process Compact Format, Full profile
+   Frozen: 2026-06-11 (v1.0, EMNLP sprint)
+
+   Extends BPCF-Core with: pools, lanes (with LANE INHERITANCE),
+   typed tasks, typed start events, intermediate (catching)
+   events, OR / event-based / complex gateways, and message flows.
+   Covers 55/55 PMo models with an exact element-level round-trip.
+
+   Deliberately NOT supported (zero instances in PMo; see paper
+   limitations): boundary events, subprocesses, data objects.
+   ============================================================ *)
+
+document    ::= (process | pool)+ msg* ;
+
+process     ::= "process" SP name NL INDENT start seq DEDENT ;   (* single-pool, as Core *)
+
+pool        ::= "pool" SP name NL INDENT lanes? start seq DEDENT ;
+lanes       ::= "lanes:" SP name ("," SP? name)* NL ;
+
+start       ::= "start" etype? lane? (SP label)? NL ;
+
+seq         ::= node+ ;
+node        ::= task | gateway | ievent | jump | end ;
+
+(* --- tasks; type suffix: u=user s=service m=manual >=send <=receive --- *)
+task        ::= "T" ttype? anchor? lane? SP label NL ;
+ttype       ::= "u" | "s" | "m" | ">" | "<" ;
+
+(* --- gateways: ? XOR, || AND, ?* OR/inclusive, ?= event-based, ?c complex --- *)
+gateway     ::= gsym anchor? lane? (SP qstring)? NL INDENT gbranch gbranch+ DEDENT ;
+gsym        ::= "?" | "||" | "?*" | "?=" | "?c" ;
+gbranch     ::= (qstring | "-") ":"? (SP inline_node)? NL (INDENT seq DEDENT)? ;
+
+inline_node ::= task | ievent | jump | end ;
+
+(* --- intermediate catching events --- *)
+ievent      ::= "I" etype anchor? lane? (SP label)? NL ;
+etype       ::= "(" ("msg" | "timer" | "cond") ")" ;
+
+jump        ::= "->" SP "#" ident NL ;
+end         ::= "E" anchor? lane? (SP label)? NL ;
+
+(* --- lanes: written ONLY when the lane changes (inheritance) --- *)
+lane        ::= "[" INT "]" ;          (* 1-based index into the pool's lane list *)
+
+(* --- message flows between pools; endpoint = pool or anchored node --- *)
+msg         ::= "msg" (SP qstring)? SP? "::" SP? endpoint SP? "->" SP? endpoint NL ;
+endpoint    ::= name ("." "#" ident)? ;
+
+anchor      ::= "#" ident ;
+
+(* --- lexical --- *)
+name        ::= /[A-Za-z][A-Za-z0-9_ -]*/ ;
+ident       ::= /[a-z][a-z0-9_]*/ ;
+label       ::= /[^\n]+/ ;
+qstring     ::= '"' /[^"\n]*/ '"' ;
+INT         ::= /[1-9][0-9]*/ ;
+SP          ::= " "+ ;
+NL          ::= "\n" ;
+
+(* ------------------------------------------------------------
+   Additional semantics over Core:
+
+   6. LANE INHERITANCE: the start event establishes the initial
+      lane context (default: lane 1 if the pool declares lanes).
+      Every node without a [n] tag inherits the lane of the
+      lexically preceding node; a [n] tag switches the context
+      for the node and all following nodes. Branch bodies inherit
+      the gateway's lane context; the context resets to the
+      gateway's lane at each new branch and after the block.
+   7. Pools without a "lanes:" line have a single implicit lane.
+   8. Message-flow endpoints: "PoolName" refers to the pool
+      itself (white-box unknown / black-box pool);
+      "PoolName.#anchor" refers to the anchored node within it.
+   9. Event-based gateways (?=) must have ievent or T< as the
+      first node of each branch.
+   ------------------------------------------------------------ *)

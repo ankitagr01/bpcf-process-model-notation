@@ -1,0 +1,59 @@
+process Process31
+  start Account is set up
+  ||
+    -
+      T Create character names
+      ||#parallelgateway2
+      ?#exclusivegateway3
+      T Enter character name
+      ? "Name available?"
+        "No":
+          -> #exclusivegateway3
+        "Yes":
+          ||
+            -
+              T Recieve character selfies
+              ||#parallelgateway3
+              E Character created
+            -
+              T Recieve confirmation
+              -> #parallelgateway3
+    -
+      T Check if battle.net account exists
+      ? "Does an account exist?"
+        "No":
+          T Create battle.net account
+          T Confirm registration via email link
+          ?#exclusivegateway
+          T Check if active WoW subscription exists
+          ? "Does a subscription exist?"
+            "No":
+              ? "Select payment method"
+                "Credit card":
+                  T Enter credit card information
+                  ?#exclusivegateway2
+                  T Log into the game
+                  ||
+                    -
+                      T Select realm
+                      ||#parallelgateway4
+                      -> #parallelgateway2
+                    -
+                      T Select race
+                      -> #parallelgateway4
+                    -
+                      T Select class
+                      -> #parallelgateway4
+                "Bank account":
+                  ||
+                    -
+                      T Enter IBAN
+                      ||#parallelgateway
+                      -> #exclusivegateway2
+                    -
+                      T Enter BIC
+                      -> #parallelgateway
+            "Yes":
+              -> #exclusivegateway2
+        "Yes":
+          -> #exclusivegateway

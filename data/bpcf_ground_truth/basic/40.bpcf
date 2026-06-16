@@ -1,0 +1,35 @@
+process Process40
+  start OEE data required
+  ||
+    -
+      T Get quality data
+      ||#parallelgateway
+      T Calculate OEE
+      ? "OEE below 50%?"
+        "Yes":
+          T Stop the machine
+          T Send email to an engineer
+          ? "Machine worth repairing?"
+            "No":
+              T Disconnect the machine
+              ?#exclusivegateway2
+              ?#exclusivegateway
+              E Machine operating normally / Machine disconnected
+            "Yes":
+              ?#exclusivegateway3
+              T Repair the issue
+              ? "Remaining issues?"
+                "No":
+                  T Restart the machine
+                  T Continue measuring
+                  -> #exclusivegateway2
+                "Yes":
+                  -> #exclusivegateway3
+        "No":
+          -> #exclusivegateway
+    -
+      T Get availability data
+      -> #parallelgateway
+    -
+      T Get performance data
+      -> #parallelgateway

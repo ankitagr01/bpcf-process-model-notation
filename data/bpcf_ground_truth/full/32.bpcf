@@ -1,0 +1,54 @@
+pool Farming Bot Game
+  lanes: Player, Farming Bot
+  start Farming bot creation desire
+  Tu Find out wanted resources
+  ||
+    -
+      T Check repo for already available resources
+      ||#parallelgateway
+      ? "New tools needed?"
+        "Yes":
+          T Build tools
+          ?#exclusivegateway
+          T Collect the remained resources
+          ||[2]
+            -
+              ?#exclusivegateway4
+              T Wait for random natural event for some time
+              ? "RNE happened?"
+                "Yes":
+                  Ts Reset bot
+                  T Continue farming
+                  ?#exclusivegateway3
+                  ? "New milestone achieved?"
+                    "Yes":
+                      Ts Notify player
+                      Tu[1] Read message
+                      ?#exclusivegateway2[2]
+                      ? "Bot finished?"
+                        "Yes":
+                          ?*
+                            "brag":
+                              Tu Brag to friends
+                              ?*#inclusivegateway
+                              ||#parallelgateway2
+                              E
+                            "help":
+                              Tu Help with materials
+                              -> #inclusivegateway
+                        "No":
+                          Ts Give bot a sleeping break
+                          -> #exclusivegateway4
+                    "No":
+                      -> #exclusivegateway2
+                "No":
+                  T Start farming
+                  -> #exclusivegateway3
+            -
+              T Update list of resources
+              -> #parallelgateway2
+        "No":
+          -> #exclusivegateway
+    -
+      T Collect urgently needed resources
+      -> #parallelgateway

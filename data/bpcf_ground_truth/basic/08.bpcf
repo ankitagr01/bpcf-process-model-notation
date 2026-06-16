@@ -1,0 +1,27 @@
+process Process08
+  start start
+  T Report incident
+  T Log report into tracking system
+  T Assign report to appropriate team
+  ||
+    -
+      T Gather necessary information
+      ||#parallelgateway
+      T Propose corrective actions
+      ?
+        "":
+          T Implement fix
+          ?#exclusivegateway
+          T Conduct follow-up
+          T Close incident report
+          T Notify all stakeholders
+          E end
+        "":
+          T Change policy
+          -> #exclusivegateway
+        "":
+          T Conduct training
+          -> #exclusivegateway
+    -
+      T Identify cause of incident
+      -> #parallelgateway

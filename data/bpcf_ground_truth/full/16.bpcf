@@ -1,0 +1,68 @@
+process Process16
+  start start
+  T Send notification
+  ||
+    -
+      T Check regulatory updates
+      ||#parallelgateway
+      T Submit documents
+      T Review submission
+      ?
+        "":
+          T Request clarifications of discrepancies
+          T Receive clarifications
+          ?#exclusivegateway3
+          ||
+            -
+              T Evaluate financial risks
+              ||#parallelgateway2
+              ?
+                "":
+                  ?#exclusivegateway4
+                  T Complete risk assessment/mitigation
+                  T Compile audit report
+                  ?#exclusivegateway2
+                  T Review report by audit director
+                  ?
+                    "":
+                      T Approve report
+                      T Distribute final report
+                      T Archive report
+                      T Close audit process
+                      E end
+                    "":
+                      T Send report for revision
+                      T Update and resubmit report
+                      -> #exclusivegateway2
+                "":
+                  T Launch detailed investigation
+                  ||
+                    -
+                      ?
+                        "":
+                          T Perform site visits
+                          ?#exclusivegateway
+                          ||#parallelgateway3
+                          -> #exclusivegateway4
+                        "":
+                          -> #exclusivegateway
+                    -
+                      T Conduct interviews
+                      -> #parallelgateway3
+                    -
+                      T Conduct data analysis
+                      -> #parallelgateway3
+            -
+              T Evaluate compliance risks
+              -> #parallelgateway2
+            -
+              T Evaluate operational risks
+              -> #parallelgateway2
+        "":
+          -> #exclusivegateway3
+    -
+      T Prepare financial statements
+      -> #parallelgateway
+    -
+      T Gather necessary documents
+      -> #parallelgateway

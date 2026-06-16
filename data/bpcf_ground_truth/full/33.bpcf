@@ -1,0 +1,41 @@
+process Process33
+  start Create a 3D model
+  ?#exclusivegateway
+  Tu Send sketches to an artist
+  T< Receive result
+  ? "Satisfied with result?"
+    "Yes":
+      Tu Choose the color
+      ? "In stock?"
+        "Yes":
+          Tu Check color level
+          ? "Under 100g?"
+            "Yes":
+              Tm Put it on shopping list
+              ?#exclusivegateway2
+              ?#exclusivegateway3
+              Tu Turn on the printer
+              ||
+                -
+                  Tu Generate gcode file
+                  ||#parallelgateway
+                  Tu Print the model
+                  E Model printed
+                -
+                  ?#exclusivegateway4
+                  T< Receive status
+                  ? "Heated?"
+                    "Yes":
+                      -> #parallelgateway
+                    "No":
+                      -> #exclusivegateway4
+            "No":
+              -> #exclusivegateway2
+        "No":
+          Tu Order color
+          T< Receive order confirmation
+          Tm Color received
+          -> #exclusivegateway3
+    "No":
+      Tu Tell artist to change
+      -> #exclusivegateway

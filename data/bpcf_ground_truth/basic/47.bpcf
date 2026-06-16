@@ -1,0 +1,46 @@
+process Process47
+  start wish to enroll in course
+  ?#exclusivegateway2
+  T select course
+  ? "free spots?"
+    "yes":
+      T system shows parallel courses and dates
+      T select specific course
+      ? "already registered?"
+        "no":
+          T check if registered at eligible university
+          ? "eligible university?"
+            "no":
+              T request activation
+              T system checks eligibility
+              ? "person eligible?"
+                "no":
+                  ?#exclusivegateway4
+                  E end process
+                "yes":
+                  ?#exclusivegateway5
+                  T register account
+                  ?#exclusivegateway
+                  T log into account
+                  ||
+                    -
+                      T connect to twitter account
+                      T invite friends to course
+                      ||#parallelgateway
+                      T system issues course tickets
+                      ?#exclusivegateway3
+                      -> #exclusivegateway4
+                    -
+                      T provide payment info
+                      -> #parallelgateway
+            "yes":
+              -> #exclusivegateway5
+        "yes":
+          -> #exclusivegateway
+    "no":
+      T check if another course is interesting
+      ?
+        "yes":
+          -> #exclusivegateway2
+        "no":
+          -> #exclusivegateway3

@@ -1,0 +1,38 @@
+process Process30
+  start Wish for a LAN gameparty
+  Tu Send invites to 10 people
+  Tu Ask which games do they want to play
+  I(timer) Few hours, until the user has all the games that they want to play
+  ||
+    -
+      Tu#appoint_a Appoint a date
+      I(timer) Few hours, until all people reply if they can play on that date
+      ? "How many people can play on that date?"
+        "Less then 8 people can play on that date":
+          -> #appoint_a
+        "8 or more people can play on that date":
+          Ts Reserve that day
+          ||#parallelgateway
+          Tu Ask friends how much beer they would like
+          I(timer) Few hours, until all people reply with t he amount of beer
+          ? "Do you have enough beer?"
+            "No":
+              Tu Order beer for that date
+              ?#exclusivegateway2
+              Ts Send a notification that the LAN party will be held on that date
+              E LAN party done
+            "Yes":
+              -> #exclusivegateway2
+    -
+      ? "Do we have all the games?"
+        "No":
+          Tu Find where can you download the games
+          Ts#download_the Download the missing games
+          ? "Download successful?"
+            "Yes":
+              ?#exclusivegateway
+              -> #parallelgateway
+            "No":
+              -> #download_the
+        "Yes":
+          -> #exclusivegateway

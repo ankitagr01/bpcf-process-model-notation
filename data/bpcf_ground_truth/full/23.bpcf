@@ -1,0 +1,34 @@
+pool credit scoring frontend (bank)
+
+pool credit scoring (bank)
+  start(msg)#scoring_request scoring request received
+  T#request_credit request credit score
+  ? "score received?"
+    "no":
+      T#report_delay report delay
+      I(msg)#credit_score credit score received
+      ?#exclusivegateway
+      T#send_credit send credit score
+      E scoring request handled
+    "yes":
+      -> #exclusivegateway
+
+pool scoring service
+  start(msg)#scoring_request scoring request received
+  T compute credit score (level 1)
+  T#send_result send result
+  ? "score available?"
+    "no":
+      T compute credit score (level 2)
+      T#send_credit send credit score
+      ?#exclusivegateway
+      E scoring request handled
+    "yes":
+      -> #exclusivegateway
+
+msg :: credit scoring frontend (bank) -> credit scoring (bank).#scoring_request
+msg :: credit scoring (bank).#report_delay -> credit scoring frontend (bank)
+msg :: credit scoring (bank).#send_credit -> credit scoring frontend (bank)
+msg :: credit scoring (bank).#request_credit -> scoring service.#scoring_request
+msg :: scoring service.#send_result -> credit scoring (bank).#request_credit
+msg :: scoring service.#send_credit -> credit scoring (bank).#credit_score

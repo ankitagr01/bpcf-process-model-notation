@@ -1,0 +1,33 @@
+process Process06
+  start start
+  ?
+    "":
+      T Customer places order online
+      ?#exclusivegateway
+      T Generate and send order confirmation
+      ||
+        -
+          T Generate shipping label
+          ||#parallelgateway
+          T Hand over order to logistics provider
+          T Send tracking information to customer
+          ?#exclusivegateway2
+          T Monitor shipment
+          ?
+            "":
+              T Successful delivery
+              ?
+                "":
+                  T Process customer feedback or returns
+                  ?#exclusivegateway3
+                  E end
+                "":
+                  -> #exclusivegateway3
+            "":
+              -> #exclusivegateway2
+        -
+          T Pick and pack items
+          -> #parallelgateway
+    "":
+      T Customer places order over the phone
+      -> #exclusivegateway

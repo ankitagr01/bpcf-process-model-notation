@@ -1,0 +1,37 @@
+process Process43
+  start
+  Tm#bring_documents Bring Documents for Registration
+  Ts Check if car is still registered?
+  ? "Registered?"
+    "no":
+      -> #bring_documents
+    "yes":
+      Ts#check_appointment Check appointment for service
+      T>#send_reminder Send reminder notification to user
+      T< Received a notificiation
+      ? "Gone to service?"
+        "yes":
+          Tu Mechanic check a car and enter problems
+          Ts#receive_updates Receive updates while waiting
+          ? "Repair done?"
+            "yes":
+              Tu Pay per App
+              ||
+                -
+                  Tu Save repair infos
+                  ||#parallelgateway
+                  Tu Make appointment for next service
+                  E
+                -
+                  Ts Send 'Pickerl'
+                  -> #parallelgateway
+            "no":
+              -> #receive_updates
+        "no":
+          ? "> 30 days?"
+            "yes":
+              Ts User fined
+              Tu Make new appointment
+              -> #check_appointment
+            "no":
+              -> #send_reminder

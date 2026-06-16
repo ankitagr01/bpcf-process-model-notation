@@ -1,0 +1,37 @@
+process Process20
+  start start
+  T Guest calls room service
+  T Manager takes down the order
+  ||
+    -
+      T Manager submits order ticket to kitchen
+      T Kitchen prepares food
+      ||#parallelgateway
+      T Waiter delivers order to guest's room
+      T Waiter returns to room-service station
+      ?
+        "":
+          ?#exclusivegateway
+          T Waiter debits guest's account
+          E end
+        "":
+          T Waiter waits/delays debiting
+          -> #exclusivegateway
+    -
+      T Manager assigns order to waiter
+      ||
+        -
+          T Waiter prepares nonalcoholic drinks
+          -> #parallelgateway
+        -
+          T Waiter readies cart
+          -> #parallelgateway
+    -
+      ?
+        "":
+          T Manager gives order to sommelier
+          T Sommelier fetches wine and prepare alcoholic beverages
+          ?#exclusivegateway2
+          -> #parallelgateway
+        "":
+          -> #exclusivegateway2

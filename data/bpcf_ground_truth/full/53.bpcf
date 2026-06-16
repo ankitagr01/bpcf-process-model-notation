@@ -1,0 +1,12 @@
+process Process53
+  start
+  T MSPN sends a dismissal to MSPO
+  T MSPO reviews the dismissal
+  ?
+    "":
+      T MSPO rejects the dismissal of the MSPN
+      ?#exclusivegateway
+      E
+    "":
+      T MSPO confirms the dismissal of the MSPN
+      -> #exclusivegateway

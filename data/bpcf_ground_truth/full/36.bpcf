@@ -1,0 +1,56 @@
+process Process36
+  start(msg) Get airplane request
+  Tu Check desired airplane type
+  ? "Individual customizing?"
+    "Yes":
+      T> Send customizing options
+      T< Receive customizing requirements
+      ||
+        -
+          Ts Display bar type
+          ? "Bar type"
+            "Vodka bar":
+              T> Send requirements to the russian team
+              ?#exclusivegateway
+              Tm Receive bar components
+              ||#parallelgateway
+              Tm#assemble_interior Assemble interior
+              ||
+                -
+                  Tm#flight_test Flight test
+                  ? "Test succesful"
+                    "No":
+                      Tm Ajdust errors
+                      -> #flight_test
+                    "Yes":
+                      ||#parallelgateway2
+                      Tm Sent plane to customer
+                      T< Receive customer confirmation
+                      E
+                -
+                  Tu Update flight protocol
+                  T> Send protocol to customer
+                  -> #parallelgateway2
+            "Whiskey bar":
+              T> Send requirements to the irish team
+              -> #exclusivegateway
+            "Wine bar":
+              T> Send requirements to french team
+              -> #exclusivegateway
+            "Cocktail bar":
+              T> Send requirements to the american team
+              -> #exclusivegateway
+            "Aperol bar":
+              T> Send requirements to the italian team
+              -> #exclusivegateway
+        -
+          Tu Select number of seats
+          -> #parallelgateway
+        -
+          Tu Select seat color
+          -> #parallelgateway
+        -
+          Tu Introduce amount of water in the toilets
+          -> #parallelgateway
+    "No":
+      -> #assemble_interior

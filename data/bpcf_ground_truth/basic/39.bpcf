@@ -1,0 +1,65 @@
+process Process39
+  start Hardware issue detected
+  ? "Have an account?"
+    "No":
+      T Create account
+      ?#exclusivegateway2
+      ?#exclusivegateway
+      T Log into account
+      ? "Is login Successful?"
+        "Yes":
+          T Select device model
+          T Select type of hardware Issue
+          ||
+            -
+              T List required materials
+              ||#parallelgateway
+              ? "Have all required items?"
+                "No":
+                  ? "Have intention to get second-hand items?"
+                    "No":
+                      ?#exclusivegateway3
+                      ? "Have intention to purchase new items?"
+                        "Yes":
+                          T purchase online
+                          ?#exclusivegateway4
+                          ?#exclusivegateway6
+                          T Display repair instructions
+                          T Repair device
+                          ? "Is issue fixed?"
+                            "No":
+                              T Send device to an expert
+                              ?#exclusivegateway5
+                              E Hardware issue fixed
+                            "Yes":
+                              ? "Have intention to write a review?"
+                                "Yes":
+                                  T Write review
+                                  ?#exclusivegateway7
+                                  ? "Have intention to upload a video of repair steps?"
+                                    "No":
+                                      ?#exclusivegateway8
+                                      -> #exclusivegateway5
+                                    "Yes":
+                                      T Upload video of reparation steps
+                                      -> #exclusivegateway8
+                                "No":
+                                  -> #exclusivegateway7
+                        "No":
+                          -> #exclusivegateway4
+                    "Yes":
+                      T Contact friends
+                      T Get second-hand tools and materials from friends
+                      -> #exclusivegateway3
+                "Yes":
+                  -> #exclusivegateway6
+            -
+              T List required tools
+              -> #parallelgateway
+            -
+              T Offer ordering choices
+              -> #parallelgateway
+        "No":
+          -> #exclusivegateway
+    "Yes":
+      -> #exclusivegateway2

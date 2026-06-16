@@ -1,0 +1,75 @@
+process Process29
+  start
+  ?#exclusivegateway
+    "":
+      T Check requirements and point for skilled workers in shortage occupations
+      ?#fullfiles_the "Fullfiles the requirements or point?"
+        "No":
+          -> #exclusivegateway
+        "Yes":
+          ?#exclusivegateway4
+          T Prepare Documents for r-w-r card
+          ||
+            -
+              T Check if passport is up to date
+              ?
+                "Yes":
+                  ?#exclusivegateway2
+                  ||#parallelgateway
+                  T Send documentation to relevant agency
+                  T Rules engine automaticly checks if documentations fullfilles requirements
+                  ? "Additional documentation needed?"
+                    "No":
+                      ? "Agency approves right to stay?"
+                        "Yes":
+                          T Request Bank Account on Bank website
+                          T Bank Systems creates bank account and sends E-Mail confirmation
+                          ?#exclusivegateway5
+                          E
+                        "No":
+                          -> #exclusivegateway5
+                    "Yes":
+                      -> #exclusivegateway4
+                "No":
+                  T Request new passport
+                  -> #exclusivegateway2
+            -
+              T Make passport photo
+              -> #parallelgateway
+            -
+              T Prepare birth certificate
+              -> #parallelgateway
+            -
+              ?#exclusivegateway3
+              T Search and find suited apartment
+              T Negotiate rent with landlord
+              ? "Negotitation successful?"
+                "No":
+                  -> #exclusivegateway3
+                "Yes":
+                  T Sign contract
+                  -> #parallelgateway
+            -
+              T Gather documentation to prove financial indepence
+              -> #parallelgateway
+            -
+              T Application for a residence permit
+              -> #parallelgateway
+            -
+              T Request Austrian health insurance coverage incl. documentation
+              -> #parallelgateway
+    "":
+      T Check requirements and point for particularly highly qualified people
+      -> #fullfiles_the
+    "":
+      T Check requirements and point for other key employees
+      -> #fullfiles_the
+    "":
+      T Check requirements and point for start-up founders
+      -> #fullfiles_the
+    "":
+      T Check requirements for independent key employees
+      -> #fullfiles_the
+    "":
+      T Check requirements for Graduates of an Austrian higher education institution
+      -> #fullfiles_the

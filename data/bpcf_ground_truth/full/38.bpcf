@@ -1,0 +1,46 @@
+pool Customer
+  lanes: -
+  start wish to build a house
+  Tu Collect requirements
+  ?#exclusivegateway
+  Tu#send_requirements Send requirements
+  I(msg)#draft_received draft received
+  Ts Check feasibility
+  ? "Draft sufficient?"
+    "Yes":
+      ? "Subject to approval?"
+        "Yes":
+          Ts Report for builing permit
+          ?#exclusivegateway2
+          Tu Create order list
+          Tu#place_order Place order
+          Ts Calculate effort
+          ||
+            -
+              I(msg)#get_order Get order
+              ||#parallelgateway
+              Tm Build house
+              E finished house
+            -
+              ? "Affordable?"
+                "No":
+                  Tm Call friends
+                  ?#exclusivegateway3
+                  -> #parallelgateway
+                "Yes":
+                  Tm Hire building company
+                  -> #exclusivegateway3
+        "No":
+          -> #exclusivegateway2
+    "No":
+      Tu Refine requirements
+      -> #exclusivegateway
+
+pool Architect
+
+pool Online stores
+
+msg :: Customer.#send_requirements -> Architect
+msg :: Architect -> Customer.#draft_received
+msg :: Online stores -> Customer.#get_order
+msg :: Customer.#place_order -> Online stores

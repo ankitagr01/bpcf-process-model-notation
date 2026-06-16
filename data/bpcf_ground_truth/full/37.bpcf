@@ -1,0 +1,46 @@
+process Process37
+  start Contract project received
+  ?#exclusivegateway
+  Tu Query the next shop
+  Tu Ask about quantity, price and deadline
+  ? "Terms acceptable?"
+    "No":
+      ?#exclusivegateway2
+      ? "More parts needed?"
+        "Yes":
+          -> #exclusivegateway
+        "No":
+          ||
+            -
+              Tm Receive first batch of parts
+              ?c#first_parts "First parts arrived"
+              Tm#startcontinue_building Start/Continue building
+              ? "Any stock falls?"
+                "Yes":
+                  ? "How much is the stock fall?"
+                    "Below 5":
+                      Ts Reorder the cheapest part
+                      ?#exclusivegateway4
+                      ?#exclusivegateway3
+                      ? "Contract fullfilled?"
+                        "No":
+                          -> #startcontinue_building
+                        "Yes":
+                          E Project completed
+                    "Below 3":
+                      Ts Reorder the part as fast as possible
+                      -> #exclusivegateway4
+                    "Zero":
+                      Tm Complain to the friends
+                      -> #exclusivegateway4
+                "No":
+                  -> #exclusivegateway3
+            -
+              Tm Receive second batch of parts
+              -> #first_parts
+            -
+              Tm Receive third batch of parts
+              -> #first_parts
+    "Yes":
+      Ts Create a list of the parts
+      -> #exclusivegateway2

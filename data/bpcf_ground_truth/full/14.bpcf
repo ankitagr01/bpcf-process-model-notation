@@ -1,0 +1,18 @@
+process Process14
+  start start
+  T Outline objectives
+  T Draft plan
+  T Conduct strategic alignment meeting
+  ?#exclusivegateway
+  T Review budget feasibility
+  T Provide feedback
+  ?
+    "":
+      T Approve final budget
+      T Distribute budget
+      T Implement plan
+      E end
+    "":
+      T Adjust Plan
+      T Documented and approve adjustment
+      -> #exclusivegateway

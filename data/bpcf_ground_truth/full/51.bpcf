@@ -1,0 +1,16 @@
+process Process51
+  start
+  T Employee submits a vacation request
+  T Requirement is registered
+  T Employee's supervisor receive the request
+  T Supervisor approve or reject the request
+  ?
+    "rejected":
+      T Application is returned to employee
+      T Employee can check rejection reasons
+      ?#exclusivegateway
+      E
+    "approved":
+      T Notification is generated to the HR Representative
+      T HR Representative complete the respective management procedures
+      -> #exclusivegateway

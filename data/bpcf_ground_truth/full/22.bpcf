@@ -1,0 +1,29 @@
+pool Recourse Clerk
+  start(msg) probable recourse detected
+  T check case
+  ? "recourse possible?"
+    "yes":
+      T send request for payment
+      T send reminder
+      ?=
+        "":
+          I(msg) disagreement letter received
+          T check reasoning
+          ? "OK?"
+            "yes":
+              T close case
+              E case closed
+            "no":
+              T#hand_over hand over to collection agency
+              E case open
+        "":
+          I(timer) Reminder is due
+          -> #hand_over
+        "":
+          I(msg) Money received
+          T make booking
+          T close case
+          E case closed
+    "no":
+      T close case
+      E case closed

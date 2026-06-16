@@ -1,0 +1,38 @@
+process Process26
+  start
+  ||
+    -
+      Ts fetch information about financial support
+      ||#parallelgateway2
+      Tm select appropriate model
+      Tm decide if apply for financial support
+      ?
+        "":
+          Tm apply for financial support
+          ?#exclusivegateway
+          Tm#prepare_necessary prepare necessary documents for leave
+          ||
+            -
+              Tm notify employer
+              ||#parallelgateway
+              Ts receive confirmation from employer
+              Ts check if all necessary documents gathered
+              ?
+                "":
+                  Tm do maternity/paternity leave
+                  Tm decide if extend leave or return to work
+                  ?
+                    "":
+                      E return to job
+                    "":
+                      -> #prepare_necessary
+                "":
+                  -> #prepare_necessary
+            -
+              Tm notify social security
+              -> #parallelgateway
+        "":
+          -> #exclusivegateway
+    -
+      Ts fetch information about leave models
+      -> #parallelgateway2

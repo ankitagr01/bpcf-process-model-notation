@@ -1,0 +1,49 @@
+process Process11
+  start start
+  T Customer signs up
+  T Generate account
+  ||
+    -
+      T Assign access
+      ||#parallelgateway2
+      ?#exclusivegateway2
+      ||
+        -
+          T Send renewal notifications
+          ||#parallelgateway
+          ?
+            "":
+              ?
+                "":
+                  ?#exclusivegateway
+                  E end
+                "":
+                  T Customer submits cancellation request
+                  ||
+                    -
+                      T Deactivate subscription
+                      ||#parallelgateway3
+                      -> #exclusivegateway
+                    -
+                      ?
+                        "":
+                          T apply refund
+                          ?#exclusivegateway3
+                          T Settle final account balance
+                          -> #parallelgateway3
+                        "":
+                          T apply charges
+                          -> #exclusivegateway3
+                        "":
+                          -> #exclusivegateway3
+            "":
+              -> #exclusivegateway2
+        -
+          T Send regular updates
+          -> #parallelgateway
+        -
+          T Send product enhancements
+          -> #parallelgateway
+    -
+      T Set automatic triggers for billing cycles
+      -> #parallelgateway2

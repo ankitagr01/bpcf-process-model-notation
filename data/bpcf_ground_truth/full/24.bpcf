@@ -1,0 +1,49 @@
+pool Guest food consumption
+  start Hunger noticed
+  T Enter restaurant
+  T Choose dish
+  I(cond) wait for turn
+  T#place_order Place order
+  T#pay_money Pay money
+  T#take_buzzer Take buzzer
+  I(msg)#meal_ready Meal ready
+  T#get_meal Get meal
+  T Eat meal
+  E Not hungry anymore
+
+pool Employee order processing
+  start(msg)#order_received Order received
+  T Enter order
+  T#collect_money Collect money
+  T Set up buzzer
+  T#hand_over Hand over buzzer
+  T#inform_chef Inform chef
+  I(msg)#meal_ready Meal ready
+  T#set_off Set off buzzer
+  ?=#eventbasedgateway
+    "":
+      I(msg)#guest_appears Guest appears
+      T#hand_over2 Hand over meal
+      E Order processed
+    "":
+      I(timer) 5 minutes
+      T#call_guest Call guest
+      -> #eventbasedgateway
+
+pool Chef meal preparation
+  start(msg)#meal_needed Meal needed
+  T Prepare meal
+  T Place meal in hatch
+  T#inform_employee Inform employee
+  E Meal prepared
+
+msg :: Guest food consumption.#place_order -> Employee order processing.#order_received
+msg :: Employee order processing.#collect_money -> Guest food consumption.#pay_money
+msg :: Guest food consumption.#pay_money -> Employee order processing.#collect_money
+msg :: Employee order processing.#hand_over -> Guest food consumption.#take_buzzer
+msg :: Employee order processing.#set_off -> Guest food consumption.#meal_ready
+msg :: Guest food consumption.#get_meal -> Employee order processing.#guest_appears
+msg :: Employee order processing.#hand_over2 -> Guest food consumption.#get_meal
+msg :: Employee order processing.#inform_chef -> Chef meal preparation.#meal_needed
+msg :: Chef meal preparation.#inform_employee -> Employee order processing.#meal_ready
+msg :: Employee order processing.#call_guest -> Guest food consumption

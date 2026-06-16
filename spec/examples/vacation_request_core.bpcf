@@ -1,0 +1,12 @@
+process VacationRequest
+
+  start Vacation request submitted
+  T#review Review vacation request
+  ? "Is information complete?"
+    "No, missing info":
+      T Correct and resubmit request
+      -> #review
+    "Yes, complete":
+      ? "Is request approved?"
+        "Approved": E Notify employee: approved
+        "Rejected": E Notify employee: rejected

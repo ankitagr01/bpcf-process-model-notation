@@ -1,0 +1,26 @@
+process Process05
+  start start
+  T Identify need for new supplier or vendor
+  T Issue request for proposals (RFP)
+  T Receive supplier proposals
+  ?#exclusivegateway2
+  T Evaluate proposal
+  ?
+    "":
+      ?#exclusivegateway
+      ?
+        "":
+          T Select supplier
+          T Begin contract negotiations
+          T Sign contract
+          T Onboard supplier
+          T Execute contract
+          E end
+        "":
+          -> #exclusivegateway2
+    "":
+      T Conduct interview
+      -> #exclusivegateway
+    "":
+      T Conduct site visit
+      -> #exclusivegateway

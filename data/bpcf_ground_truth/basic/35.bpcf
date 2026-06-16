@@ -1,0 +1,30 @@
+process Process35
+  start Start
+  T Determine properties
+  ||
+    -
+      T Order parts
+      ||#parallelgateway
+      T#check_delivery Check delivery of ordered parts
+      ? "Parts arrived ?"
+        "No":
+          -> #check_delivery
+        "Yes":
+          T Perform Inspection
+          T Assemble the parts
+          T Send updates
+          T Send first saw
+          ? "Customer Approval ?"
+            "No":
+              T Cancel production of the remaining order
+              E#end End
+            "Yes":
+              T Produce the remaining order
+              T Send the remaining order
+              -> #end
+    -
+      T Order parts
+      -> #parallelgateway
+    -
+      T Order parts
+      -> #parallelgateway

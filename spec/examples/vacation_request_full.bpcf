@@ -1,0 +1,21 @@
+pool VacationProcess
+  lanes: Employee, Manager, HR
+
+  start Submit vacation request
+  Tu#review[2] Review request
+  ? "Decision?"
+    "Approved":
+      T>#notify[3] Notify HR of approved leave
+      E[1] Inform employee: approved
+    "Rejected":
+      E[1] Inform employee: rejected
+    "Needs info":
+      T[1] Provide missing information
+      -> #review
+
+pool HRSystem
+  start(msg)#received Approval notification received
+  Ts Update leave balance
+  E Balance updated
+
+msg "Approval notification" :: VacationProcess.#notify -> HRSystem.#received

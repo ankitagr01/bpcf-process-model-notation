@@ -1,0 +1,33 @@
+process Process46
+  start Storage management
+  Ts Read order
+  ?#exclusivegateway2
+  Ts Check if product is in stock
+  ? "Is in stock?"
+    "Yes":
+      Tm Withdraw the Product from warehouse
+      Tm#check_if Check if the whole order is ready for shipment
+      ? "Order is ready for shipment?"
+        "No":
+          -> #exclusivegateway2
+        "Yes":
+          ||
+            -
+              Tm Courier is requested
+              ||#parallelgateway
+              Tm Shipping the order
+              E Order was shipped
+            -
+              Tm Packing the products
+              -> #parallelgateway
+    "No":
+      Ts Reorder from wholesaler
+      Ts Waiting until arrives (handling system)
+      ? "Arrived after more than ten days?"
+        "Yes":
+          Ts Demand delivery delay penalty from the wholesaler
+          ?#exclusivegateway
+          Tm Register in stock management system
+          -> #check_if
+        "No":
+          -> #exclusivegateway

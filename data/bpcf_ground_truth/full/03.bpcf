@@ -1,0 +1,34 @@
+process Process03
+  start start
+  ?#exclusivegateway
+  T Check current inventory level
+  ?
+    "":
+      ?
+        "":
+          T Send a manual alert
+          ?#exclusivegateway2
+          T Place order with suppliers
+          T Update inventory system with expected delivery dates
+          T Receive stock
+          ||
+            -
+              T Record stock in system
+              ||#parallelgateway
+              T Update inventory levels
+              E end
+            -
+              T Inspect stock for quality
+              ?
+                "":
+                  T Place stock on shelves
+                  ?#exclusivegateway3
+                  -> #parallelgateway
+                "":
+                  T Place stock in storage
+                  -> #exclusivegateway3
+        "":
+          T Send an automated alert
+          -> #exclusivegateway2
+    "":
+      -> #exclusivegateway

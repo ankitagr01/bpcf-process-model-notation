@@ -1,0 +1,70 @@
+process Process17
+  start start
+  T Place order
+  T Record order details
+  T Process payment
+  ?
+    "":
+      T Check stock availability
+      ?
+        "":
+          T Initiate back-order
+          T Inform customer about delay
+          T Receive back-order
+          ?#exclusivegateway3
+          T Pick items from warehouse
+          T Perform quality control checks
+          ||
+            -
+              T Package items
+              ?
+                "":
+                  ?#exclusivegateway5
+                  ||#parallelgateway
+                  T Dispatch order
+                  ||
+                    -
+                      T Update inventory levels
+                      ||#parallelgateway2
+                      T Confirm delivery
+                      T Send follow-up email
+                      ?
+                        "":
+                          T Customer reports issue
+                          T Send return shipping label
+                          T Receive returned items
+                          T Inspect returned items
+                          ?
+                            "":
+                              T Process refund
+                              ?#exclusivegateway4
+                              ?#exclusivegateway2
+                              ?#exclusivegateway
+                              E end
+                            "":
+                              T Process replacement
+                              -> #exclusivegateway4
+                        "":
+                          -> #exclusivegateway2
+                    -
+                      T Send shipping confirmation to customer
+                      -> #parallelgateway2
+                "":
+                  T Gift wrap items
+                  -> #exclusivegateway5
+            -
+              T Prepare shipping documents and labels
+              -> #parallelgateway
+            -
+              ?
+                "":
+                  ?#exclusivegateway6
+                  -> #parallelgateway
+                "":
+                  T Prepare documentation for international orders
+                  -> #exclusivegateway6
+        "":
+          -> #exclusivegateway3
+    "":
+      T Notify about failed payment
+      -> #exclusivegateway

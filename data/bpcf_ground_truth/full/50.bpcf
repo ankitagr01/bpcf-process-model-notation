@@ -1,0 +1,15 @@
+process Process50
+  start
+  T Claim is registered
+  T Claim is examined by a claims officer
+  ?#exclusivegateway
+  T Claims officer writes a settlement recommendation
+  T Recommendation is checked by a senior claims officer
+  T Senior claims officer marks the claim
+  ?
+    "OK":
+      T Claim handling process proceeds
+      E
+    "Not OK":
+      T Claim is sent back
+      -> #exclusivegateway

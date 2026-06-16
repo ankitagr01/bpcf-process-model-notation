@@ -1,0 +1,42 @@
+process Process10
+  start start
+  T Submit IT solution request
+  ||
+    -
+      T Assess compatibility
+      ||#parallelgateway
+      ?
+        "":
+          ?#exclusivegateway3
+          E end
+        "":
+          T Procure necessary tools or licenses
+          T Install the solution
+          T Test solution
+          T Roll out solution to requesting department
+          ||
+            -
+              ?
+                "":
+                  ?#exclusivegateway
+                  T Provide support for troubleshooting
+                  ?
+                    "":
+                      ?#exclusivegateway4
+                      ||#parallelgateway2
+                      -> #exclusivegateway3
+                    "":
+                      -> #exclusivegateway
+                "":
+                  -> #exclusivegateway4
+            -
+              ?
+                "":
+                  T Provide training
+                  ?#exclusivegateway2
+                  -> #parallelgateway2
+                "":
+                  -> #exclusivegateway2
+    -
+      T Evaluate cost and resource needs
+      -> #parallelgateway

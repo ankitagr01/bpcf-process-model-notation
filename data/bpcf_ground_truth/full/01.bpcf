@@ -1,0 +1,26 @@
+process Process01
+  start start
+  T Receive customer inquiry
+  ||
+    -
+      T Address customer concerns or questions
+      ||#parallelgateway
+      ?
+        "":
+          ?#exclusivegateway2
+          E end
+        "":
+          T Guide customer in selecting product/service
+          T Provide quote
+          ?
+            "":
+              ?#exclusivegateway
+              -> #exclusivegateway2
+            "":
+              T Place order
+              T Record order in system
+              T Send order confirmation to customer
+              -> #exclusivegateway
+    -
+      T Collect customer information
+      -> #parallelgateway

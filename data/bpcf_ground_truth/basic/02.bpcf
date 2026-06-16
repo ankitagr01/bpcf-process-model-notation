@@ -1,0 +1,44 @@
+process Process02
+  start start
+  T Identify need for new hire
+  T Create job description
+  T Post job description
+  T Collect resumes
+  T Screen resumes
+  T Conduct initial phone interviews
+  T Invite candidates for interviews
+  ?#exclusivegateway
+    "":
+      T Conduct a virtual interview
+      ?#exclusivegateway2
+        "":
+          T Choose candidate
+          T Extend offer
+          ?
+            "":
+              ?#exclusivegateway4
+              T Begin onboarding process
+              ||
+                -
+                  T Complete orientation
+                  ||#parallelgateway
+                  E end
+                -
+                  T Complete paperwork
+                  -> #parallelgateway
+                -
+                  T Complete training
+                  -> #parallelgateway
+            "":
+              ?#exclusivegateway3
+              T Negotiate salary
+              ?
+                "":
+                  -> #exclusivegateway3
+                "":
+                  -> #exclusivegateway4
+        "":
+          -> #exclusivegateway
+    "":
+      T Conduct an in-person interview
+      -> #exclusivegateway2

@@ -1,0 +1,38 @@
+process Process12
+  start start
+  T Identify development needs or career aspirations
+  T Create personal development plan
+  ||
+    -
+      ?#exclusivegateway2
+      T Work on skill enhancement
+      ?
+        "":
+          ||#parallelgateway
+          T Consider employee for promotion or new role
+          T Conducts formal performance review
+          ?
+            "":
+              T Approve promotion
+              ||
+                -
+                  T Set new responsibilities
+                  ||#parallelgateway2
+                  T Transition into new role
+                  ?#exclusivegateway
+                  E end
+                -
+                  T Adjust compensation
+                  -> #parallelgateway2
+            "":
+              -> #exclusivegateway
+        "":
+          -> #exclusivegateway2
+    -
+      ?#exclusivegateway3
+      T Receive feedback and evaluation from supervisors
+      ?
+        "":
+          -> #exclusivegateway3
+        "":
+          -> #parallelgateway

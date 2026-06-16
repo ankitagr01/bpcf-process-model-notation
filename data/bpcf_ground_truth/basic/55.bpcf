@@ -1,0 +1,53 @@
+process Process55
+  start
+  T Prepare implements
+  T Hand washing
+  T Get in sterile clothes
+  T Clean puncture area
+  T Drap puncture zone
+  T Ultrasound configuration
+  T Gel in probe
+  T Cover probe
+  T Put sterile gel
+  T Position probe
+  T Position patient
+  ? "Vein identification method"
+    "":
+      T Doppler identification
+      ?#exclusivegateway
+      T Anesthetize patient
+      ?#exclusivegateway2
+      T Puncture patient
+      T Check blood return
+      ? "Blood return correct ?"
+        "No":
+          -> #exclusivegateway2
+        "Yes":
+          T Drop probe
+          T Remove syringe
+          T Guidewire install
+          T Remove trocar
+          ?
+            "":
+              T Check wire in long axis
+              ?#exclusivegateway3
+              T Check wire position
+              ? "Wire in good position ?"
+                "No":
+                  -> #exclusivegateway2
+                "Yes":
+                  T Widen pathway
+                  T Advance catheter
+                  T Remove guidewire
+                  T Check flow and reflow
+                  T Check catheter position
+                  E
+            "":
+              T Check wire in short axis
+              -> #exclusivegateway3
+    "":
+      T Anatomic identification
+      -> #exclusivegateway
+    "":
+      T Compression identification
+      -> #exclusivegateway
